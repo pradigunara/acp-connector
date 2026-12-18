@@ -65,6 +65,42 @@ The wizard writes a minimal `acp-connector.jsonc`:
 
 Prefer a global install (`npm install -g acp-connector`), a container image, systemd/pm2 units, or the single-file `assistant-setup` wizard? See [docs/deployment.md](docs/deployment.md). Every config field is documented in [docs/configuration.md](docs/configuration.md) and [`acp-connector.example.jsonc`](acp-connector.example.jsonc).
 
+## 🍴 Fork install
+
+This fork carries agent slash-command support (`feat/forward-agent-slash-commands`): commands the agent advertises are forwarded verbatim and listed in the Telegram `/` menu as `/acp_<name>`.
+
+Run it without installing:
+
+```bash
+bunx "acp-connector@github:pradigunara/acp-connector#chore/fork-install"
+```
+
+The `acp-connector@` prefix is required: bunx cannot map a bare `github:` spec to the package's bin.
+
+Or install it globally:
+
+```bash
+bun add -g "github:pradigunara/acp-connector#chore/fork-install"
+```
+
+With npm 12, git dependencies and install scripts are both blocked by default, so pass both flags:
+
+```bash
+volta run npm install -g --allow-git=all --allow-scripts=acp-connector \
+  github:pradigunara/acp-connector#chore/fork-install
+```
+
+Drop the `volta` prefix if your `npm` is not shimmed to bun. This branch ships the compiled `dist/` because bun never installs a git dependency's devDependencies before `prepare`, so the build cannot run at install time; npm can build it instead.
+
+After a global install, run `acp-connector` rather than `bunx acp-connector`, or the bunx cache keeps serving the published package.
+
+Branch layout:
+
+| Branch | Purpose |
+| --- | --- |
+| `feat/forward-agent-slash-commands` | the upstream PR: forwarding plus the `acp_` menu namespace |
+| `chore/fork-install` | the PR commits plus the build, the committed `dist/`, and this section (fork-only) |
+
 ## 💬 Commands
 
 Control everything from the chat itself — no need to SSH into the host:

@@ -1,0 +1,11 @@
+/**
+ * Content backing the `telegram_ui` MCP tool — the Telegram native-UI
+ * authoring guide injected when a Telegram platform is configured.
+ *
+ * Every fact here was verified live against the Bot API (2026-12-13/14,
+ * documented in the telegram-bot-api skill) — never document unverified
+ * markup: the agent copies these examples verbatim.
+ */
+export declare const TELEGRAM_UI_INDEX = "Telegram rich-UI widgets available in your output. Your response text renders as a Telegram rich message \u2014 these are verified to render natively. Call telegram_ui with a topic for copy-pasteable syntax and examples.\n\n- details \u2014 collapsible block: hide long analysis/breakdowns behind a tappable summary line\n- quote \u2014 expandable quotation: long quoted content (recruiter messages, logs) collapsed by default\n- spoiler \u2014 hidden text revealed on tap: answers, sensitive figures, practice solutions\n- table \u2014 native data tables: comparisons, statistics, any tabular data\n- checklist \u2014 task lists with checked/unchecked boxes: preparation steps, progress tracking\n- pullquote \u2014 centered highlighted quotation with attribution\n- footnotes \u2014 clickable source references jumping to the bottom of the message\n- anchors \u2014 in-message navigation: clickable index jumping to sections\n- math \u2014 LaTeX formulas inline and display: calculations shown as real math\n- map \u2014 interactive embedded map for a location\n- time \u2014 localized date/time: renders in the USER's locale and timezone\n- buttons \u2014 embedded tappable buttons: links and copy-to-clipboard (interactive callbacks not yet available)\n- media \u2014 embedded images/videos/documents inside the message body, incl. collage grids and slideshows (public URLs only)\n\nUse them deliberately: one well-placed widget beats five decorative ones. Plain conversational replies need none of this.";
+export declare function telegramUiGuide(topic?: string): string;
+//# sourceMappingURL=telegram-ui-guide.d.ts.map

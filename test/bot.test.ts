@@ -189,7 +189,7 @@ describe('BridgeBot', () => {
     expect(mockT.handlers?.onCallback).toBeTypeOf('function');
   });
 
-  it('registers all operator commands as ephemeral', async () => {
+  it('registers operator commands without is_ephemeral so Telegram clients display them', async () => {
     const { bot } = createBot();
     await bot.start();
     expect(mockT.registerCommands).toHaveBeenCalled();
@@ -199,7 +199,7 @@ describe('BridgeBot', () => {
     );
     expect(operatorCommands.length).toBeGreaterThan(0);
     for (const cmd of operatorCommands) {
-      expect(cmd.is_ephemeral).toBe(true);
+      expect(cmd.is_ephemeral).toBeUndefined();
     }
   });
 

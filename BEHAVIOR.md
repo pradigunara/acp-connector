@@ -317,8 +317,8 @@
 - reconnect button triggers acp.restart and confirms
 - reconnect failure edits the message with the error
 - refreshes the menu when the agent advertises commands
-- registers all operator commands as ephemeral
 - registers chat aliases from inbound messages
+- registers operator commands without is_ephemeral so Telegram clients display them
 - registers the agent commands in the Telegram menu
 - rejects non-text messages
 - rejects permission callbacks from a stale message

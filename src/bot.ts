@@ -27,23 +27,16 @@ function transportError(e: { kind: string; message: string }): Error {
   return err;
 }
 
-/**
- * Bridge commands mirrored in Telegram's "/" menu.
- * All operator commands are ephemeral (verified accepted by the API
- * 2026-12-13): in groups the user's own command message stays invisible
- * to other members and bots — administration is the operator's business,
- * not the group's. No effect in private chats.
- */
-const EPHEMERAL = { is_ephemeral: true } as const;
+/** Bridge commands mirrored in Telegram's "/" menu. */
 const BRIDGE_COMMANDS: Array<{ command: string; description: string; is_ephemeral?: boolean }> = [
-  { command: 'stop', description: 'Cancel the current task', ...EPHEMERAL },
-  { command: 'sessions', description: 'List, create and switch sessions', ...EPHEMERAL },
-  { command: 'settings', description: 'View and change session settings', ...EPHEMERAL },
-  { command: 'queue', description: 'View and clear pending prompts', ...EPHEMERAL },
-  { command: 'jobs', description: 'Manage scheduled jobs', ...EPHEMERAL },
-  { command: 'time', description: 'Show clocks in every timezone', ...EPHEMERAL },
-  { command: 'status', description: 'Agent state and uptime', ...EPHEMERAL },
-  { command: 'help', description: 'List all commands', ...EPHEMERAL },
+  { command: 'stop', description: 'Cancel the current task' },
+  { command: 'sessions', description: 'List, create and switch sessions' },
+  { command: 'settings', description: 'View and change session settings' },
+  { command: 'queue', description: 'View and clear pending prompts' },
+  { command: 'jobs', description: 'Manage scheduled jobs' },
+  { command: 'time', description: 'Show clocks in every timezone' },
+  { command: 'status', description: 'Agent state and uptime' },
+  { command: 'help', description: 'List all commands' },
 ];
 
 /** setMyCommands rules: 1-32 chars, lowercase letters, digits, underscore. */
